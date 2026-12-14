@@ -1,6 +1,7 @@
 # Leal Java Library
 
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Flealhq%2Fleal-java-sdk)
+[![Maven Central](https://img.shields.io/maven-central/v/com.getleal/leal-sdk)](https://central.sonatype.com/artifact/com.getleal/leal-sdk)
 
 Digital loyalty stamp cards in Apple Wallet and Google Wallet, for local
 businesses. This library covers the whole [Leal](https://www.getleal.com)
@@ -15,6 +16,7 @@ card's wallet links from your own application.
 ## Table of Contents
 
 - [Documentation](#documentation)
+- [Installation](#installation)
 - [Reference](#reference)
 - [Usage](#usage)
 - [Environments](#environments)
@@ -31,6 +33,30 @@ card's wallet links from your own application.
 ## Documentation
 
 API reference documentation is available [here](https://app.getleal.com/docs/api.html).
+
+## Installation
+
+### Gradle
+
+Add the dependency in your `build.gradle` file:
+
+```groovy
+dependencies {
+  implementation 'com.getleal:leal-sdk:0.0.23'
+}
+```
+
+### Maven
+
+Add the dependency in your `pom.xml` file:
+
+```xml
+<dependency>
+  <groupId>com.getleal</groupId>
+  <artifactId>leal-sdk</artifactId>
+  <version>0.0.23</version>
+</dependency>
+```
 
 ## Reference
 

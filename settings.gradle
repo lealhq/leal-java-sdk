@@ -1,1 +1,3 @@
+rootProject.name = 'leal-sdk'
+
 include 'sample-app'
