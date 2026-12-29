@@ -42,7 +42,7 @@ Add the dependency in your `build.gradle` file:
 
 ```groovy
 dependencies {
-  implementation 'com.getleal:leal-sdk:0.0.23'
+  implementation 'com.getleal:leal-sdk:0.0.24'
 }
 ```
 
@@ -54,7 +54,7 @@ Add the dependency in your `pom.xml` file:
 <dependency>
   <groupId>com.getleal</groupId>
   <artifactId>leal-sdk</artifactId>
-  <version>0.0.23</version>
+  <version>0.0.24</version>
 </dependency>
 ```
 

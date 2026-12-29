@@ -39,6 +39,8 @@ public final class UpdateCardsRequestCard {
 
     private final Optional<String> name;
 
+    private final Optional<UpdateCardsRequestCardPassLanguage> passLanguage;
+
     private final Optional<UpdateCardsRequestCardQrStyle> qrStyle;
 
     private final Optional<Double> refereeStamps;
@@ -81,6 +83,7 @@ public final class UpdateCardsRequestCard {
             Optional<String> headerText,
             Optional<Integer> initialStamps,
             Optional<String> name,
+            Optional<UpdateCardsRequestCardPassLanguage> passLanguage,
             Optional<UpdateCardsRequestCardQrStyle> qrStyle,
             Optional<Double> refereeStamps,
             Optional<Boolean> referralsEnabled,
@@ -106,6 +109,7 @@ public final class UpdateCardsRequestCard {
         this.headerText = headerText;
         this.initialStamps = initialStamps;
         this.name = name;
+        this.passLanguage = passLanguage;
         this.qrStyle = qrStyle;
         this.refereeStamps = refereeStamps;
         this.referralsEnabled = referralsEnabled;
@@ -194,6 +198,14 @@ public final class UpdateCardsRequestCard {
     @JsonProperty("name")
     public Optional<String> getName() {
         return name;
+    }
+
+    /**
+     * @return Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers
+     */
+    @JsonProperty("pass_language")
+    public Optional<UpdateCardsRequestCardPassLanguage> getPassLanguage() {
+        return passLanguage;
     }
 
     /**
@@ -337,6 +349,7 @@ public final class UpdateCardsRequestCard {
                 && headerText.equals(other.headerText)
                 && initialStamps.equals(other.initialStamps)
                 && name.equals(other.name)
+                && passLanguage.equals(other.passLanguage)
                 && qrStyle.equals(other.qrStyle)
                 && refereeStamps.equals(other.refereeStamps)
                 && referralsEnabled.equals(other.referralsEnabled)
@@ -366,6 +379,7 @@ public final class UpdateCardsRequestCard {
                 this.headerText,
                 this.initialStamps,
                 this.name,
+                this.passLanguage,
                 this.qrStyle,
                 this.refereeStamps,
                 this.referralsEnabled,
@@ -412,6 +426,8 @@ public final class UpdateCardsRequestCard {
 
         private Optional<String> name = Optional.empty();
 
+        private Optional<UpdateCardsRequestCardPassLanguage> passLanguage = Optional.empty();
+
         private Optional<UpdateCardsRequestCardQrStyle> qrStyle = Optional.empty();
 
         private Optional<Double> refereeStamps = Optional.empty();
@@ -457,6 +473,7 @@ public final class UpdateCardsRequestCard {
             headerText(other.getHeaderText());
             initialStamps(other.getInitialStamps());
             name(other.getName());
+            passLanguage(other.getPassLanguage());
             qrStyle(other.getQrStyle());
             refereeStamps(other.getRefereeStamps());
             referralsEnabled(other.getReferralsEnabled());
@@ -598,6 +615,20 @@ public final class UpdateCardsRequestCard {
 
         public Builder name(String name) {
             this.name = Optional.ofNullable(name);
+            return this;
+        }
+
+        /**
+         * <p>Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers</p>
+         */
+        @JsonSetter(value = "pass_language", nulls = Nulls.SKIP)
+        public Builder passLanguage(Optional<UpdateCardsRequestCardPassLanguage> passLanguage) {
+            this.passLanguage = passLanguage;
+            return this;
+        }
+
+        public Builder passLanguage(UpdateCardsRequestCardPassLanguage passLanguage) {
+            this.passLanguage = Optional.ofNullable(passLanguage);
             return this;
         }
 
@@ -822,6 +853,7 @@ public final class UpdateCardsRequestCard {
                     headerText,
                     initialStamps,
                     name,
+                    passLanguage,
                     qrStyle,
                     refereeStamps,
                     referralsEnabled,

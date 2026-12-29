@@ -50,6 +50,8 @@ public final class UpdateCardsResponse {
 
     private final String name;
 
+    private final String passLanguage;
+
     private final String qrStyle;
 
     private final double refereeStamps;
@@ -101,6 +103,7 @@ public final class UpdateCardsResponse {
             int id,
             int initialStamps,
             String name,
+            String passLanguage,
             String qrStyle,
             double refereeStamps,
             boolean referralsEnabled,
@@ -133,6 +136,7 @@ public final class UpdateCardsResponse {
         this.id = id;
         this.initialStamps = initialStamps;
         this.name = name;
+        this.passLanguage = passLanguage;
         this.qrStyle = qrStyle;
         this.refereeStamps = refereeStamps;
         this.referralsEnabled = referralsEnabled;
@@ -260,6 +264,14 @@ public final class UpdateCardsResponse {
     @JsonProperty("name")
     public String getName() {
         return name;
+    }
+
+    /**
+     * @return Language of the wording Leal puts on wallet passes ('Stamps', 'Next reward' and so on): 'en', 'de', 'es', 'fr', 'it', 'ja' or 'pt'. Null means English. Text you supply (header, fields, rewards) is never translated
+     */
+    @JsonProperty("pass_language")
+    public String getPassLanguage() {
+        return passLanguage;
     }
 
     /**
@@ -424,6 +436,7 @@ public final class UpdateCardsResponse {
                 && id == other.id
                 && initialStamps == other.initialStamps
                 && name.equals(other.name)
+                && passLanguage.equals(other.passLanguage)
                 && qrStyle.equals(other.qrStyle)
                 && refereeStamps == other.refereeStamps
                 && referralsEnabled == other.referralsEnabled
@@ -460,6 +473,7 @@ public final class UpdateCardsResponse {
                 this.id,
                 this.initialStamps,
                 this.name,
+                this.passLanguage,
                 this.qrStyle,
                 this.refereeStamps,
                 this.referralsEnabled,
@@ -568,7 +582,14 @@ public final class UpdateCardsResponse {
         /**
          * <p>Card name (e.g. 'Coffee Loyalty Card')</p>
          */
-        QrStyleStage name(@NotNull String name);
+        PassLanguageStage name(@NotNull String name);
+    }
+
+    public interface PassLanguageStage {
+        /**
+         * <p>Language of the wording Leal puts on wallet passes ('Stamps', 'Next reward' and so on): 'en', 'de', 'es', 'fr', 'it', 'ja' or 'pt'. Null means English. Text you supply (header, fields, rewards) is never translated</p>
+         */
+        QrStyleStage passLanguage(@NotNull String passLanguage);
     }
 
     public interface QrStyleStage {
@@ -730,6 +751,7 @@ public final class UpdateCardsResponse {
                     IdStage,
                     InitialStampsStage,
                     NameStage,
+                    PassLanguageStage,
                     QrStyleStage,
                     RefereeStampsStage,
                     ReferralsEnabledStage,
@@ -771,6 +793,8 @@ public final class UpdateCardsResponse {
         private int initialStamps;
 
         private String name;
+
+        private String passLanguage;
 
         private String qrStyle;
 
@@ -831,6 +855,7 @@ public final class UpdateCardsResponse {
             id(other.getId());
             initialStamps(other.getInitialStamps());
             name(other.getName());
+            passLanguage(other.getPassLanguage());
             qrStyle(other.getQrStyle());
             refereeStamps(other.getRefereeStamps());
             referralsEnabled(other.getReferralsEnabled());
@@ -974,8 +999,19 @@ public final class UpdateCardsResponse {
          */
         @java.lang.Override
         @JsonSetter("name")
-        public QrStyleStage name(@NotNull String name) {
+        public PassLanguageStage name(@NotNull String name) {
             this.name = Objects.requireNonNull(name, "name must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Language of the wording Leal puts on wallet passes ('Stamps', 'Next reward' and so on): 'en', 'de', 'es', 'fr', 'it', 'ja' or 'pt'. Null means English. Text you supply (header, fields, rewards) is never translated</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("pass_language")
+        public QrStyleStage passLanguage(@NotNull String passLanguage) {
+            this.passLanguage = Objects.requireNonNull(passLanguage, "passLanguage must not be null");
             return this;
         }
 
@@ -1254,6 +1290,7 @@ public final class UpdateCardsResponse {
                     id,
                     initialStamps,
                     name,
+                    passLanguage,
                     qrStyle,
                     refereeStamps,
                     referralsEnabled,

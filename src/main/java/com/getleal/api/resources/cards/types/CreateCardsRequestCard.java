@@ -40,6 +40,8 @@ public final class CreateCardsRequestCard {
 
     private final String name;
 
+    private final Optional<CreateCardsRequestCardPassLanguage> passLanguage;
+
     private final Optional<CreateCardsRequestCardQrStyle> qrStyle;
 
     private final Optional<Double> refereeStamps;
@@ -82,6 +84,7 @@ public final class CreateCardsRequestCard {
             Optional<String> headerText,
             Optional<Integer> initialStamps,
             String name,
+            Optional<CreateCardsRequestCardPassLanguage> passLanguage,
             Optional<CreateCardsRequestCardQrStyle> qrStyle,
             Optional<Double> refereeStamps,
             Optional<Boolean> referralsEnabled,
@@ -107,6 +110,7 @@ public final class CreateCardsRequestCard {
         this.headerText = headerText;
         this.initialStamps = initialStamps;
         this.name = name;
+        this.passLanguage = passLanguage;
         this.qrStyle = qrStyle;
         this.refereeStamps = refereeStamps;
         this.referralsEnabled = referralsEnabled;
@@ -195,6 +199,14 @@ public final class CreateCardsRequestCard {
     @JsonProperty("name")
     public String getName() {
         return name;
+    }
+
+    /**
+     * @return Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers
+     */
+    @JsonProperty("pass_language")
+    public Optional<CreateCardsRequestCardPassLanguage> getPassLanguage() {
+        return passLanguage;
     }
 
     /**
@@ -338,6 +350,7 @@ public final class CreateCardsRequestCard {
                 && headerText.equals(other.headerText)
                 && initialStamps.equals(other.initialStamps)
                 && name.equals(other.name)
+                && passLanguage.equals(other.passLanguage)
                 && qrStyle.equals(other.qrStyle)
                 && refereeStamps.equals(other.refereeStamps)
                 && referralsEnabled.equals(other.referralsEnabled)
@@ -367,6 +380,7 @@ public final class CreateCardsRequestCard {
                 this.headerText,
                 this.initialStamps,
                 this.name,
+                this.passLanguage,
                 this.qrStyle,
                 this.refereeStamps,
                 this.referralsEnabled,
@@ -464,6 +478,13 @@ public final class CreateCardsRequestCard {
         _FinalStage initialStamps(Optional<Integer> initialStamps);
 
         _FinalStage initialStamps(Integer initialStamps);
+
+        /**
+         * <p>Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers</p>
+         */
+        _FinalStage passLanguage(Optional<CreateCardsRequestCardPassLanguage> passLanguage);
+
+        _FinalStage passLanguage(CreateCardsRequestCardPassLanguage passLanguage);
 
         /**
          * <p>What the wallet pass QR holds. Defaults to 'link' for new cards</p>
@@ -605,6 +626,8 @@ public final class CreateCardsRequestCard {
 
         private Optional<CreateCardsRequestCardQrStyle> qrStyle = Optional.empty();
 
+        private Optional<CreateCardsRequestCardPassLanguage> passLanguage = Optional.empty();
+
         private Optional<Integer> initialStamps = Optional.empty();
 
         private Optional<String> headerText = Optional.empty();
@@ -637,6 +660,7 @@ public final class CreateCardsRequestCard {
             headerText(other.getHeaderText());
             initialStamps(other.getInitialStamps());
             name(other.getName());
+            passLanguage(other.getPassLanguage());
             qrStyle(other.getQrStyle());
             refereeStamps(other.getRefereeStamps());
             referralsEnabled(other.getReferralsEnabled());
@@ -967,6 +991,26 @@ public final class CreateCardsRequestCard {
         }
 
         /**
+         * <p>Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage passLanguage(CreateCardsRequestCardPassLanguage passLanguage) {
+            this.passLanguage = Optional.ofNullable(passLanguage);
+            return this;
+        }
+
+        /**
+         * <p>Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "pass_language", nulls = Nulls.SKIP)
+        public _FinalStage passLanguage(Optional<CreateCardsRequestCardPassLanguage> passLanguage) {
+            this.passLanguage = passLanguage;
+            return this;
+        }
+
+        /**
          * <p>Number of stamps pre-filled on new customer cards (must be &gt;= 0 and &lt; stamps_required)</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1138,6 +1182,7 @@ public final class CreateCardsRequestCard {
                     headerText,
                     initialStamps,
                     name,
+                    passLanguage,
                     qrStyle,
                     refereeStamps,
                     referralsEnabled,
