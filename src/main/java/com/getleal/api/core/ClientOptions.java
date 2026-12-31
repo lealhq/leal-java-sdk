@@ -47,10 +47,10 @@ public final class ClientOptions {
         this.headers.putAll(headers);
         this.headers.putAll(new HashMap<String, String>() {
             {
-                put("User-Agent", "com.getleal.leal-sdk/0.0.24");
+                put("User-Agent", "com.getleal.leal-sdk/0.0.25");
                 put("X-Fern-Language", "JAVA");
                 put("X-Fern-SDK-Name", "com.getleal:leal-sdk");
-                put("X-Fern-SDK-Version", "0.0.24");
+                put("X-Fern-SDK-Version", "0.0.25");
             }
         });
         this.headerSuppliers = headerSuppliers;

@@ -41,6 +41,8 @@ public final class CreateCustomersResponse {
 
     private final String lastName;
 
+    private final boolean locked;
+
     private final Map<String, Object> metadata;
 
     private final String phone;
@@ -61,6 +63,7 @@ public final class CreateCustomersResponse {
             String firstName,
             int id,
             String lastName,
+            boolean locked,
             Map<String, Object> metadata,
             String phone,
             int stampCount,
@@ -75,6 +78,7 @@ public final class CreateCustomersResponse {
         this.firstName = firstName;
         this.id = id;
         this.lastName = lastName;
+        this.locked = locked;
         this.metadata = metadata;
         this.phone = phone;
         this.stampCount = stampCount;
@@ -155,6 +159,14 @@ public final class CreateCustomersResponse {
     }
 
     /**
+     * @return True when this customer joined after the store's Free plan was full. Only the first name is returned until the store upgrades; stamping and redeeming work as normal
+     */
+    @JsonProperty("locked")
+    public boolean getLocked() {
+        return locked;
+    }
+
+    /**
      * @return Free form per customer data
      */
     @JsonProperty("metadata")
@@ -207,6 +219,7 @@ public final class CreateCustomersResponse {
                 && firstName.equals(other.firstName)
                 && id == other.id
                 && lastName.equals(other.lastName)
+                && locked == other.locked
                 && metadata.equals(other.metadata)
                 && phone.equals(other.phone)
                 && stampCount == other.stampCount
@@ -225,6 +238,7 @@ public final class CreateCustomersResponse {
                 this.firstName,
                 this.id,
                 this.lastName,
+                this.locked,
                 this.metadata,
                 this.phone,
                 this.stampCount,
@@ -288,7 +302,14 @@ public final class CreateCustomersResponse {
         /**
          * <p>Last name</p>
          */
-        PhoneStage lastName(@NotNull String lastName);
+        LockedStage lastName(@NotNull String lastName);
+    }
+
+    public interface LockedStage {
+        /**
+         * <p>True when this customer joined after the store's Free plan was full. Only the first name is returned until the store upgrades; stamping and redeeming work as normal</p>
+         */
+        PhoneStage locked(boolean locked);
     }
 
     public interface PhoneStage {
@@ -356,6 +377,7 @@ public final class CreateCustomersResponse {
                     FirstNameStage,
                     IdStage,
                     LastNameStage,
+                    LockedStage,
                     PhoneStage,
                     StampCountStage,
                     UpdatedAtStage,
@@ -373,6 +395,8 @@ public final class CreateCustomersResponse {
         private int id;
 
         private String lastName;
+
+        private boolean locked;
 
         private String phone;
 
@@ -402,6 +426,7 @@ public final class CreateCustomersResponse {
             firstName(other.getFirstName());
             id(other.getId());
             lastName(other.getLastName());
+            locked(other.getLocked());
             metadata(other.getMetadata());
             phone(other.getPhone());
             stampCount(other.getStampCount());
@@ -481,8 +506,19 @@ public final class CreateCustomersResponse {
          */
         @java.lang.Override
         @JsonSetter("last_name")
-        public PhoneStage lastName(@NotNull String lastName) {
+        public LockedStage lastName(@NotNull String lastName) {
             this.lastName = Objects.requireNonNull(lastName, "lastName must not be null");
+            return this;
+        }
+
+        /**
+         * <p>True when this customer joined after the store's Free plan was full. Only the first name is returned until the store upgrades; stamping and redeeming work as normal</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("locked")
+        public PhoneStage locked(boolean locked) {
+            this.locked = locked;
             return this;
         }
 
@@ -636,6 +672,7 @@ public final class CreateCustomersResponse {
                     firstName,
                     id,
                     lastName,
+                    locked,
                     metadata,
                     phone,
                     stampCount,
